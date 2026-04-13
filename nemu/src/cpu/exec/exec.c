@@ -160,7 +160,7 @@ opcode_entry opcode_table[512] = {
         EMPTY,
         EX(operand_size),
         EMPTY,
-        /* 0x68 */ EMPTY,
+        /* 0x68 */ IDEX(I, push),
         EMPTY,
         IDEX(push_SI, push),
         EMPTY,
