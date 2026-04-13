@@ -614,6 +614,16 @@ make_EHelper(real)
     patch_opcode_table();
     uint32_t opcode = instr_fetch(eip, 1);
     decoding.opcode = opcode;
+    if (opcode == 0x98)
+    {
+        exec_cwtl(eip);
+        return;
+    }
+    if (opcode == 0x99)
+    {
+        exec_cltd(eip);
+        return;
+    }
     set_width(opcode_table[opcode].width);
     idex(eip, &opcode_table[opcode]);
 }
