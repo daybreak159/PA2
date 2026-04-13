@@ -86,9 +86,11 @@ make_EHelper(setcc)
     print_asm("set%s %s", get_cc_name(subcode), id_dest->str);
 }
 
-make_EHelper(not )
+make_EHelper(not)
 {
-    TODO();
+    rtl_mv(&t2, &id_dest->val);
+    rtl_not(&t2);
+    operand_write(id_dest, &t2);
 
-    print_asm_template1(not );
+    print_asm_template1(not);
 }
