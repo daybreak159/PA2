@@ -188,7 +188,7 @@ opcode_entry opcode_table[512] = {
         IDEX(I2E, gp1),
         EMPTY,
         IDEX(SI2E, gp1),
-        /* 0x84 */ IDEX(G2E, test),
+        /* 0x84 */ IDEXW(G2E, test, 1),
         IDEX(G2E, test),
         EMPTY,
         EMPTY,
