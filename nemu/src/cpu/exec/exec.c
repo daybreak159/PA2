@@ -42,7 +42,7 @@ make_group(gp1, EX(add), EX(or), EX(adc), EX(sbb), EX(and), EX(sub), EX(xor), EX
     make_group(gp2, EMPTY, EMPTY, EMPTY, EMPTY, EX(shl), EX(shr), EMPTY, EX(sar))
 
     /* 0xf6, 0xf7 */
-    make_group(gp3, EMPTY, EMPTY, EX(not), EX(neg), EX(mul), EX(imul1), EX(div), EX(idiv))
+    make_group(gp3, IDEX(test_I, test), EMPTY, EX(not), EX(neg), EX(mul), EX(imul1), EX(div), EX(idiv))
 
     /* 0xfe */
     make_group(gp4, EX(inc), EX(dec), EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY)
@@ -116,7 +116,7 @@ opcode_entry opcode_table[512] = {
         IDEX(G2E, cmp),
         IDEXW(E2G, cmp, 1),
         IDEX(E2G, cmp),
-        /* 0x3c */ EMPTY,
+        /* 0x3c */ IDEXW(I2a, cmp, 1),
         IDEX(I2a, cmp),
         EMPTY,
         EMPTY,
