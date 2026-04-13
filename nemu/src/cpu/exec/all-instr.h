@@ -7,6 +7,8 @@ make_EHelper(lea);
 make_EHelper(push);
 make_EHelper(pop);
 make_EHelper(leave);
+make_EHelper(cltd);
+make_EHelper(cwtl);
 make_EHelper(add);
 make_EHelper(sub);
 make_EHelper(cmp);

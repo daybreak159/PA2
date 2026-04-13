@@ -46,16 +46,28 @@ make_EHelper(leave)
 
 make_EHelper(cltd)
 {
-    if (decoding.is_operand_size_16) { TODO(); }
-    else { TODO(); }
+    if (decoding.is_operand_size_16)
+    {
+        reg_w(R_DX) = ((int16_t)reg_w(R_AX) < 0) ? 0xffff : 0x0000;
+    }
+    else
+    {
+        reg_l(R_EDX) = ((int32_t)reg_l(R_EAX) < 0) ? 0xffffffffu : 0x00000000u;
+    }
 
     print_asm(decoding.is_operand_size_16 ? "cwtl" : "cltd");
 }
 
 make_EHelper(cwtl)
 {
-    if (decoding.is_operand_size_16) { TODO(); }
-    else { TODO(); }
+    if (decoding.is_operand_size_16)
+    {
+        reg_w(R_AX) = (uint16_t)(int16_t)(int8_t)reg_b(R_AL);
+    }
+    else
+    {
+        reg_l(R_EAX) = (uint32_t)(int32_t)(int16_t)reg_w(R_AX);
+    }
 
     print_asm(decoding.is_operand_size_16 ? "cbtw" : "cwtl");
 }

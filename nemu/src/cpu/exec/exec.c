@@ -208,8 +208,8 @@ opcode_entry opcode_table[512] = {
         EMPTY,
         EMPTY,
         EMPTY,
-        /* 0x98 */ EMPTY,
-        EMPTY,
+        /* 0x98 */ EX(cwtl),
+        EX(cltd),
         EMPTY,
         EMPTY,
         /* 0x9c */ EMPTY,
@@ -588,6 +588,9 @@ static inline void patch_opcode_table(void)
     opcode_table[0x21] = (opcode_entry){decode_G2E, exec_and, 0};
     opcode_table[0x22] = (opcode_entry){decode_E2G, exec_and, 1};
     opcode_table[0x23] = (opcode_entry){decode_E2G, exec_and, 0};
+
+    opcode_table[0x98] = (opcode_entry){NULL, exec_cwtl, 0};
+    opcode_table[0x99] = (opcode_entry){NULL, exec_cltd, 0};
 
     opcode_table[0xe9] = (opcode_entry){decode_J, exec_jmp, 0};
     opcode_table[0xeb] = (opcode_entry){decode_J, exec_jmp, 1};
