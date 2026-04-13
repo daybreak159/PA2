@@ -498,7 +498,7 @@ opcode_entry opcode_table[512] = {
         /* 0xb4 */ EMPTY,
         EMPTY,
         IDEXW(E2G, movzx, 1),
-        EMPTY,
+        IDEXW(E2G, movzx, 2),
         /* 0xb8 */ EMPTY,
         EMPTY,
         EMPTY,
