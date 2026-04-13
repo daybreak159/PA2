@@ -42,7 +42,7 @@ make_group(gp1, EX(add), EX(or), EX(adc), EX(sbb), EX(and), EX(sub), EX(xor), EX
     make_group(gp2, EMPTY, EMPTY, EMPTY, EMPTY, EX(shl), EX(shr), EMPTY, EX(sar))
 
     /* 0xf6, 0xf7 */
-    make_group(gp3, EMPTY, EMPTY, EX(not), EX(neg), EMPTY, EMPTY, EMPTY, EMPTY)
+    make_group(gp3, EMPTY, EMPTY, EX(not), EX(neg), EX(mul), EX(imul1), EX(div), EX(idiv))
 
     /* 0xfe */
     make_group(gp4, EX(inc), EX(dec), EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY)
