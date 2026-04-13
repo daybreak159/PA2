@@ -577,6 +577,16 @@ static inline void patch_opcode_table(void)
     static bool initialized = false;
     if (initialized) { return; }
 
+    opcode_table[0x08] = (opcode_entry){decode_G2E, exec_or, 1};
+    opcode_table[0x09] = (opcode_entry){decode_G2E, exec_or, 0};
+    opcode_table[0x0a] = (opcode_entry){decode_E2G, exec_or, 1};
+    opcode_table[0x0b] = (opcode_entry){decode_E2G, exec_or, 0};
+
+    opcode_table[0x20] = (opcode_entry){decode_G2E, exec_and, 1};
+    opcode_table[0x21] = (opcode_entry){decode_G2E, exec_and, 0};
+    opcode_table[0x22] = (opcode_entry){decode_E2G, exec_and, 1};
+    opcode_table[0x23] = (opcode_entry){decode_E2G, exec_and, 0};
+
     opcode_table[0xe9] = (opcode_entry){decode_J, exec_jmp, 0};
     opcode_table[0xeb] = (opcode_entry){decode_J, exec_jmp, 1};
 
