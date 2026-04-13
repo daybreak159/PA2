@@ -37,7 +37,9 @@ make_EHelper(popa)
 
 make_EHelper(leave)
 {
-    TODO();
+    rtl_mv(&cpu.esp, &cpu.ebp);
+    rtl_pop(&t2);
+    rtl_sr_l(R_EBP, &t2);
 
     print_asm("leave");
 }
