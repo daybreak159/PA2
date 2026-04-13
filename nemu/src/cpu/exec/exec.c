@@ -584,10 +584,25 @@ static inline void patch_opcode_table(void)
     opcode_table[0x0a] = (opcode_entry){decode_E2G, exec_or, 1};
     opcode_table[0x0b] = (opcode_entry){decode_E2G, exec_or, 0};
 
+    opcode_table[0x10] = (opcode_entry){decode_G2E, exec_adc, 1};
+    opcode_table[0x11] = (opcode_entry){decode_G2E, exec_adc, 0};
+    opcode_table[0x12] = (opcode_entry){decode_E2G, exec_adc, 1};
+    opcode_table[0x13] = (opcode_entry){decode_E2G, exec_adc, 0};
+
+    opcode_table[0x18] = (opcode_entry){decode_G2E, exec_sbb, 1};
+    opcode_table[0x19] = (opcode_entry){decode_G2E, exec_sbb, 0};
+    opcode_table[0x1a] = (opcode_entry){decode_E2G, exec_sbb, 1};
+    opcode_table[0x1b] = (opcode_entry){decode_E2G, exec_sbb, 0};
+
     opcode_table[0x20] = (opcode_entry){decode_G2E, exec_and, 1};
     opcode_table[0x21] = (opcode_entry){decode_G2E, exec_and, 0};
     opcode_table[0x22] = (opcode_entry){decode_E2G, exec_and, 1};
     opcode_table[0x23] = (opcode_entry){decode_E2G, exec_and, 0};
+
+    opcode_table[0x30] = (opcode_entry){decode_G2E, exec_xor, 1};
+    opcode_table[0x31] = (opcode_entry){decode_G2E, exec_xor, 0};
+    opcode_table[0x32] = (opcode_entry){decode_E2G, exec_xor, 1};
+    opcode_table[0x33] = (opcode_entry){decode_E2G, exec_xor, 0};
 
     opcode_table[0x98] = (opcode_entry){NULL, exec_cwtl, 0};
     opcode_table[0x99] = (opcode_entry){NULL, exec_cltd, 0};
