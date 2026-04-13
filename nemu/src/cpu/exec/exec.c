@@ -55,7 +55,7 @@ make_group(gp1, EX(add), EX(or), EX(adc), EX(sbb), EX(and), EX(sub), EX(xor), EX
 
     /* TODO: Add more instructions!!! */
 
-    opcode_entry opcode_table[512] = {
+opcode_entry opcode_table[512] = {
         /* 0x00 */ EMPTY,
         IDEX(G2E, add),
         EMPTY,
@@ -289,9 +289,9 @@ make_group(gp1, EX(add), EX(or), EX(adc), EX(sbb), EX(and), EX(sub), EX(xor), EX
         EMPTY,
         EMPTY,
         /* 0xe8 */ IDEX(J, call),
+        IDEX(J, jmp),
         EMPTY,
-        EMPTY,
-        EMPTY,
+        IDEXW(J, jmp, 1),
         /* 0xec */ EMPTY,
         EMPTY,
         EMPTY,
@@ -572,8 +572,20 @@ make_group(gp1, EX(add), EX(or), EX(adc), EX(sbb), EX(and), EX(sub), EX(xor), EX
         EMPTY,
         EMPTY};
 
+static inline void patch_opcode_table(void)
+{
+    static bool initialized = false;
+    if (initialized) { return; }
+
+    opcode_table[0xe9] = (opcode_entry){decode_J, exec_jmp, 0};
+    opcode_table[0xeb] = (opcode_entry){decode_J, exec_jmp, 1};
+
+    initialized = true;
+}
+
 static make_EHelper(2byte_esc)
 {
+    patch_opcode_table();
     uint32_t opcode = instr_fetch(eip, 1) | 0x100;
     decoding.opcode = opcode;
     set_width(opcode_table[opcode].width);
@@ -582,6 +594,7 @@ static make_EHelper(2byte_esc)
 
 make_EHelper(real)
 {
+    patch_opcode_table();
     uint32_t opcode = instr_fetch(eip, 1);
     decoding.opcode = opcode;
     set_width(opcode_table[opcode].width);

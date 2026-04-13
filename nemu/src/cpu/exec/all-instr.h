@@ -20,6 +20,7 @@ make_EHelper(xor);
 make_EHelper(setcc);
 make_EHelper(call);
 make_EHelper(call_rm);
+make_EHelper(jmp);
 make_EHelper(jmp_rm);
 make_EHelper(ret);
 make_EHelper(jcc);
