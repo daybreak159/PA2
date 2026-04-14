@@ -37,6 +37,8 @@ make_EHelper(jmp);
 make_EHelper(jmp_rm);
 make_EHelper(ret);
 make_EHelper(jcc);
+make_EHelper(in);
+make_EHelper(out);
 
 make_EHelper(operand_size);
 
