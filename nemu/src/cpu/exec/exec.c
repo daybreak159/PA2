@@ -631,6 +631,37 @@ static inline void patch_opcode_table(void)
     initialized = true;
 }
 
+static inline bool exec_acc_imm(vaddr_t* eip, uint32_t opcode)
+{
+    opcode_entry e;
+    switch (opcode)
+    {
+        case 0x04: e = (opcode_entry){decode_I2a, exec_add, 1}; break;
+        case 0x05: e = (opcode_entry){decode_I2a, exec_add, 0}; break;
+        case 0x0c: e = (opcode_entry){decode_I2a, exec_or, 1}; break;
+        case 0x0d: e = (opcode_entry){decode_I2a, exec_or, 0}; break;
+        case 0x14: e = (opcode_entry){decode_I2a, exec_adc, 1}; break;
+        case 0x15: e = (opcode_entry){decode_I2a, exec_adc, 0}; break;
+        case 0x1c: e = (opcode_entry){decode_I2a, exec_sbb, 1}; break;
+        case 0x1d: e = (opcode_entry){decode_I2a, exec_sbb, 0}; break;
+        case 0x24: e = (opcode_entry){decode_I2a, exec_and, 1}; break;
+        case 0x25: e = (opcode_entry){decode_I2a, exec_and, 0}; break;
+        case 0x2c: e = (opcode_entry){decode_I2a, exec_sub, 1}; break;
+        case 0x2d: e = (opcode_entry){decode_I2a, exec_sub, 0}; break;
+        case 0x34: e = (opcode_entry){decode_I2a, exec_xor, 1}; break;
+        case 0x35: e = (opcode_entry){decode_I2a, exec_xor, 0}; break;
+        case 0x3c: e = (opcode_entry){decode_I2a, exec_cmp, 1}; break;
+        case 0x3d: e = (opcode_entry){decode_I2a, exec_cmp, 0}; break;
+        case 0xa8: e = (opcode_entry){decode_I2a, exec_test, 1}; break;
+        case 0xa9: e = (opcode_entry){decode_I2a, exec_test, 0}; break;
+        default: return false;
+    }
+
+    set_width(e.width);
+    idex(eip, &e);
+    return true;
+}
+
 static make_EHelper(2byte_esc)
 {
     patch_opcode_table();
@@ -645,6 +676,7 @@ make_EHelper(real)
     patch_opcode_table();
     uint32_t opcode = instr_fetch(eip, 1);
     decoding.opcode = opcode;
+    if (exec_acc_imm(eip, opcode)) { return; }
     if (opcode == 0x98)
     {
         exec_cwtl(eip);
