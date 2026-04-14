@@ -578,6 +578,8 @@ static inline void patch_opcode_table(void)
     if (initialized) { return; }
 
     opcode_table[0x3c] = (opcode_entry){decode_I2a, exec_cmp, 1};
+    opcode_table[0xa8] = (opcode_entry){decode_I2a, exec_test, 1};
+    opcode_table[0xa9] = (opcode_entry){decode_I2a, exec_test, 0};
 
     opcode_table[0x08] = (opcode_entry){decode_G2E, exec_or, 1};
     opcode_table[0x09] = (opcode_entry){decode_G2E, exec_or, 0};
