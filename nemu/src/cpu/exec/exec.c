@@ -60,56 +60,56 @@ opcode_entry opcode_table[512] = {
         IDEX(G2E, add),
         EMPTY,
         IDEX(E2G, add),
-        /* 0x04 */ EMPTY,
-        EMPTY,
+        /* 0x04 */ IDEXW(I2a, add, 1),
+        IDEX(I2a, add),
         EMPTY,
         EMPTY,
         /* 0x08 */ EMPTY,
         EMPTY,
         EMPTY,
         EMPTY,
-        /* 0x0c */ EMPTY,
-        EMPTY,
+        /* 0x0c */ IDEXW(I2a, or, 1),
+        IDEX(I2a, or),
         EMPTY,
         EX(2byte_esc),
         /* 0x10 */ IDEXW(G2E, adc, 1),
         IDEX(G2E, adc),
         IDEXW(E2G, adc, 1),
         IDEX(E2G, adc),
-        /* 0x14 */ EMPTY,
-        EMPTY,
+        /* 0x14 */ IDEXW(I2a, adc, 1),
+        IDEX(I2a, adc),
         EMPTY,
         EMPTY,
         /* 0x18 */ IDEXW(G2E, sbb, 1),
         IDEX(G2E, sbb),
         IDEXW(E2G, sbb, 1),
         IDEX(E2G, sbb),
-        /* 0x1c */ EMPTY,
-        EMPTY,
+        /* 0x1c */ IDEXW(I2a, sbb, 1),
+        IDEX(I2a, sbb),
         EMPTY,
         EMPTY,
         /* 0x20 */ EMPTY,
         EMPTY,
         EMPTY,
         EMPTY,
-        /* 0x24 */ EMPTY,
-        EMPTY,
+        /* 0x24 */ IDEXW(I2a, and, 1),
+        IDEX(I2a, and),
         EMPTY,
         EMPTY,
         /* 0x28 */ EMPTY,
         IDEX(G2E, sub),
         EMPTY,
         IDEX(E2G, sub),
-        /* 0x2c */ EMPTY,
-        EMPTY,
+        /* 0x2c */ IDEXW(I2a, sub, 1),
+        IDEX(I2a, sub),
         EMPTY,
         EMPTY,
         /* 0x30 */ IDEXW(G2E, xor, 1),
         IDEX(G2E, xor),
         IDEXW(E2G, xor, 1),
         IDEX(E2G, xor),
-        /* 0x34 */ EMPTY,
-        EMPTY,
+        /* 0x34 */ IDEXW(I2a, xor, 1),
+        IDEX(I2a, xor),
         EMPTY,
         EMPTY,
         /* 0x38 */ IDEXW(G2E, cmp, 1),
@@ -577,6 +577,20 @@ static inline void patch_opcode_table(void)
     static bool initialized = false;
     if (initialized) { return; }
 
+    opcode_table[0x04] = (opcode_entry){decode_I2a, exec_add, 1};
+    opcode_table[0x05] = (opcode_entry){decode_I2a, exec_add, 0};
+    opcode_table[0x0c] = (opcode_entry){decode_I2a, exec_or, 1};
+    opcode_table[0x0d] = (opcode_entry){decode_I2a, exec_or, 0};
+    opcode_table[0x14] = (opcode_entry){decode_I2a, exec_adc, 1};
+    opcode_table[0x15] = (opcode_entry){decode_I2a, exec_adc, 0};
+    opcode_table[0x1c] = (opcode_entry){decode_I2a, exec_sbb, 1};
+    opcode_table[0x1d] = (opcode_entry){decode_I2a, exec_sbb, 0};
+    opcode_table[0x24] = (opcode_entry){decode_I2a, exec_and, 1};
+    opcode_table[0x25] = (opcode_entry){decode_I2a, exec_and, 0};
+    opcode_table[0x2c] = (opcode_entry){decode_I2a, exec_sub, 1};
+    opcode_table[0x2d] = (opcode_entry){decode_I2a, exec_sub, 0};
+    opcode_table[0x34] = (opcode_entry){decode_I2a, exec_xor, 1};
+    opcode_table[0x35] = (opcode_entry){decode_I2a, exec_xor, 0};
     opcode_table[0x3c] = (opcode_entry){decode_I2a, exec_cmp, 1};
     opcode_table[0xa8] = (opcode_entry){decode_I2a, exec_test, 1};
     opcode_table[0xa9] = (opcode_entry){decode_I2a, exec_test, 0};
