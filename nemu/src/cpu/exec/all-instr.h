@@ -26,6 +26,7 @@ make_EHelper(adc);
 make_EHelper(sbb);
 make_EHelper(test);
 make_EHelper(xor);
+make_EHelper(rol);
 make_EHelper(shl);
 make_EHelper(shr);
 make_EHelper(sar);

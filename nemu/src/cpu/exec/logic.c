@@ -47,6 +47,22 @@ make_EHelper(or)
     print_asm_template2(or);
 }
 
+make_EHelper(rol)
+{
+    uint32_t bits = id_dest->width * 8;
+    uint32_t mask = (id_dest->width == 4 ? 0xffffffffu : ((1u << bits) - 1));
+    uint32_t count = id_src->val & 0x1f;
+    uint32_t value = id_dest->val & mask;
+
+    if (bits != 0) { count %= bits; }
+    if (count != 0) {
+        t2 = ((value << count) | (value >> (bits - count))) & mask;
+        operand_write(id_dest, &t2);
+    }
+
+    print_asm_template2(rol);
+}
+
 make_EHelper(sar)
 {
     rtl_sar(&t2, &id_dest->val, &id_src->val);
